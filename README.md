@@ -1,52 +1,42 @@
-# 🔗 Python Graph Theory: Secuencia Gráfica y Havel-Hakimi
+# Graph Theory in Python: Graphic Sequences and Havel–Hakimi
 
-Este repositorio contiene la implementación en Python de algoritmos fundamentales de la **Teoría de Grafos**. El proyecto se centra en determinar si una secuencia de números enteros dada es una **Secuencia Gráfica** y, en caso afirmativo, construir y visualizar el grafo correspondiente.
+**English** · [Español](README.es.md)
 
-El proyecto es una prueba de concepto sólida sobre la aplicación de algoritmos discretos y la visualización de estructuras complejas.
+Python implementation that checks whether a sequence of integers is a **graphic sequence** (the degree sequence of a simple graph) using the Havel–Hakimi algorithm and, if it is, builds and draws a matching graph.
 
-## ✨ Algoritmos y Componentes Clave
+## Overview
 
-| Componente | Función Técnica | Lógica Implementada |
-| :--- | :--- | :--- |
-| **Algoritmo Central** | **Verificación de Secuencia Gráfica** | Implementación del criterio Havel-Hakimi (o similar) para determinar si la suma de grados es par y si la secuencia es susceptible de formar un grafo. |
-| **Modelado** | **Creación de Grafo** | La clase `GrafoSecuenciaGrados` construye el grafo utilizando los grados de la secuencia de entrada. |
-| **Visualización** | **NetworkX y Matplotlib** | Se utiliza `networkx` para la representación de nodos y aristas y `matplotlib` para renderizar el grafo de forma clara y profesional. |
+| Component | What it does |
+|---|---|
+| `es_secuencia_grafica(secuencia)` | Havel–Hakimi check: the degree sum must be even; then repeatedly sort descending, remove the largest degree *k* and subtract 1 from the next *k* degrees until everything is zero (graphic) or a step fails (not graphic). |
+| `GrafoSecuenciaGrados` | Builds a graph from the degree sequence (`crear_grafo`) and renders it (`dibujar_grafo`). |
+| `main()` | Reads the sequence from the user and prints the result. |
 
-## 💻 El Algoritmo Havel-Hakimi (Lógica Principal)
+## Tech stack
 
-La función `es_secuencia_grafica(secuencia)` es el núcleo del proyecto. Sigue la lógica clave para la verificación:
+Python 3 · NetworkX · Matplotlib
 
-1.  **Suma Par:** Verifica que la suma total de los grados sea par (Condición necesaria).
-2.  **Reducción:** Itera repetidamente ordenando la secuencia de forma descendente y eliminando un grado, restando uno a los siguientes $k$ elementos, hasta que todos los grados sean cero.
-3.  **Resultado:** Si la secuencia se reduce exitosamente a ceros, es gráfica; en caso contrario, no lo es.
-
-## 🚀 Ejecución Local
-
-### Requisitos
-
-Asegúrate de tener Python 3.x y las librerías necesarias:
+## Getting started
 
 ```bash
 pip install networkx matplotlib
-```
-
-### Cómo Ejecutar
-
-El script toma la secuencia de grados como entrada del usuario:
-
-```bash
 python grafos.py
 ```
 
-**Ejemplo de Entrada:**
+Example input:
 
 ```
 Ingrese una secuencia de números separados por comas: 3, 3, 2, 2, 2
 ```
 
-Si la secuencia es gráfica, el programa mostrará la confirmación y la ventana emergente de la visualización del grafo.
+If the sequence is graphic, the program confirms it and opens a window with the graph.
 
-## 📂 Archivos Clave
+## Project structure
 
-  * `grafos.py`: Contiene la lógica del algoritmo de verificación y las clases para la construcción y dibujo del grafo.
-  * `main()`: Maneja la interacción con el usuario.
+```
+grafos.py   # algorithm, graph construction, drawing and CLI
+```
+
+## Author
+
+**Valeria Florez Sarmiento** · [GitHub](https://github.com/valeriaflorezs)
